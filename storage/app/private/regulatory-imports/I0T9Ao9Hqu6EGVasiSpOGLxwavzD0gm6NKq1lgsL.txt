@@ -1,0 +1,2 @@
+"preferred_name;cas_no;ec_no;index_no;hazard_classifications;signal_word;pictograms;hazard_statements;supplemental_hazard_statements;specific_concentration_limits;ate_data;m_factor_acute;m_factor_chronic;reach_registered;svhc;annex_vi;annex_xiv;annex_xvii;annex_vi_entry;annex_xiv_entry;annex_xvii_entry"
+"Test Substance;123-45-6;200-001-8;600-001-00-1;Skin Irrit. 2|Aquatic Chronic 2;Warning;GHS07|GHS09;H315|H411;;; ;1;10;1;0;1;0;0;Test Annex VI;;"

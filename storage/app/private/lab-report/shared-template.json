@@ -1,0 +1,29 @@
+{
+    "font_size": "8",
+    "cell_padding_mm": "1.1",
+    "header_height_mm": "32",
+    "section_gap_mm": "2",
+    "remarks": "* işaretli metotlar TÜRKAK kapsamında tanımlıdır. Kapsam dışı sonuçlar akreditasyon kapsamında değildir.",
+    "fixed_text": "Ortak metin alanı",
+    "footer": "Bu rapor yazılı izin olmadan kısmen çoğaltılamaz. Onaysız rapor geçersizdir.",
+    "order": [
+        "header",
+        "sample",
+        "remarks",
+        "fixed_text",
+        "results",
+        "signatures",
+        "footer"
+    ],
+    "columns": [
+        "28",
+        "28",
+        "8",
+        "7",
+        "7",
+        "7",
+        "15"
+    ],
+    "mark_threshold": 51,
+    "version": 3
+}
