@@ -1,0 +1,152 @@
+/* MK QDMS Studio - compact A4 document layout compatible with Dompdf.
+   Paper content area: 210-2*13=184mm wide; 297-34-21=242mm tall.
+   Fixed decorations occupy reserved @page margins, never the article width. */
+/* A4 size is set in DocumentExportController::pdf().
+   Keep the @page declaration focused on margins for Dompdf 3.x. */
+@page {
+  margin-top: 108pt;
+  margin-right: 43pt;
+  margin-bottom: 118pt;
+  margin-left: 43pt;
+}
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9px; line-height: 1.45; color: #24374a; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; width: 100%; max-width: 100%; table-layout: fixed; border-spacing: 0; }
+td, th { white-space: normal; word-wrap: break-word; word-break: break-word; overflow-wrap: break-word; vertical-align: top; }
+a { color: #235d83; text-decoration: underline; word-wrap: break-word; }
+.qdms-print-header { width: 100%; height: 29mm; }
+.qdms-identity { width: 100%; height: 29mm; table-layout: fixed; border: 1px solid #a6b6c6; }
+.qdms-identity td { vertical-align: middle; }
+.qdms-brand-cell { width: 19%; padding: 5px; text-align: center; border-right: 1px solid #b7c6d4; }
+.qdms-logo { max-width: 27mm; max-height: 22mm; height: auto; width: auto; }
+.qdms-logo-placeholder { font-size: 14px; line-height: 1.2; color: #456985; font-weight: bold; }
+.qdms-title-cell { width: 52%; padding: 5px 7px; text-align: center; }
+.qdms-organization { font-size: 8px; font-weight: bold; color: #54758e; }
+.qdms-form-title { margin: 3px 0; font-size: 11px; line-height: 1.25; font-weight: bold; word-wrap: break-word; }
+.qdms-unit { font-size: 8px; color: #5c7184; }
+.qdms-id-cell { width: 29%; font-size: 7.5px; }
+.qdms-id-cell > div { padding: 1px 5px; border-bottom: 1px solid #b7c6d4; }
+.qdms-id-cell > div:last-child { border-bottom: none; }
+.qdms-id-cell span { display: block; font-size: 6.8px; color: #587186; }
+.qdms-id-cell strong { display: block; font-size: 8px; color: #1a354d; word-wrap: break-word; }
+.qdms-print-footer { width: 100%; border-top: 1px solid #b9c6d0; color: #64788b; padding-top: 4px; font-size: 7px; }
+.qdms-print-footer span { display: inline-block; padding-right: 7px; }
+.qdms-browser-page-note { display: none !important; }
+.qdms-pdf .qdms-print-header { position: fixed; top: -98pt; left: 0; right: 0; height: 83pt; }
+.qdms-pdf .qdms-print-footer { display:none; }
+.qdms-print-main, .qdms-print-article { max-width: 100%; width: 100%; }
+.qdms-date-table { border: 1px solid #c1ceda; background: #f3f6f9; table-layout: fixed; margin-bottom: 10px; }
+.qdms-date-table td { width: 25%; padding: 5px; border-right: 1px solid #c1ceda; font-size: 8px; }
+.qdms-date-table td:last-child { border-right: 0; }
+.qdms-date-table span { display: block; color: #5c7083; font-size: 7px; }
+.qdms-date-table strong { display: block; margin-top: 2px; color: #1d3449; font-size: 8px; }
+.qdms-draft-banner, .qdms-integrity-banner, .qdms-obsolete-banner { padding: 6px 8px; font-size: 8px; text-align: center; font-weight: bold; margin-bottom: 7px; border: 1px solid #d9a649; }
+.qdms-draft-banner { background: #fff4df; color: #845311; }
+.qdms-obsolete-banner { background: #faeeee; color: #8a2a2a; border-color: #d5a3a3; }
+.qdms-integrity-banner { color: #8d1111; background: #fde9e9; border-color: #d78282; }
+.qdms-print-article { margin-top: 9px; }
+.qdms-heading { font-weight: bold; color: #164264; margin: 10px 0 4px; page-break-after: avoid; break-after: avoid; }
+.qdms-heading-1 { font-size: 12px; padding-bottom: 3px; border-bottom: 1px solid #d7e2ea; }
+.qdms-heading-2 { font-size: 10.5px; }
+.qdms-heading-3 { font-size: 10px; }
+.qdms-heading-4 { font-size: 9px; }
+.qdms-paragraph { margin: 4px 0 8px; width: 100%; word-wrap: break-word; overflow-wrap: break-word; }
+.qdms-list { margin: 5px 0 7px; }
+.qdms-list-line { margin-bottom: 3px; page-break-inside: avoid; word-wrap: break-word; }
+.qdms-list-bullet { display: inline-block; min-width: 15px; font-weight: bold; }
+.qdms-data-table { margin: 8px 0 10px; width: 100%; max-width: 100%; table-layout: fixed; page-break-inside: auto; }
+.qdms-data-table thead { display: table-header-group; }
+.qdms-data-table tr { page-break-inside: auto; }
+.qdms-data-table th, .qdms-data-table td { width: auto; max-width: 100%; padding: 5px; text-align: left; vertical-align: top; border: 1px solid #aebec9; font-size: 8px; word-wrap: break-word; overflow-wrap: break-word; }
+.qdms-data-table th { background: #eaf1f6; color: #29455d; }
+.qdms-data-table td { line-height: 1.4; }
+.qdms-field { margin: 6px 0; word-wrap: break-word; }
+.qdms-divider { border: 0; border-top: 1px solid #aebecb; margin: 10px 0; }
+.qdms-page-break { page-break-before: always; height: 0; }
+.qdms-plain-text { white-space: pre-wrap; word-wrap: break-word; }
+.qdms-signatures { margin-top: 17px; page-break-inside: avoid; }
+.qdms-signatures h3 { margin: 0; padding: 6px; border: 1px solid #afbfcf; background: #edf3f7; font-size: 8px; }
+.qdms-signoff-table { width: 100%; table-layout: fixed; border: 1px solid #afbfcf; }
+.qdms-signoff-table td { width: 25%; padding: 5px 4px; border-right: 1px solid #afbfcf; text-align: center; height: auto; vertical-align: top; }
+.qdms-sign-role, .qdms-sign-name, .qdms-sign-date { display: block; margin-bottom: 4px; word-wrap: break-word; }
+.qdms-sign-role { font-size: 7px; font-weight: bold; color: #47667c; }
+.qdms-sign-name { font-size: 8px; font-weight: bold; }
+.qdms-sign-date { font-size: 7px; color: #596f81; }
+.qdms-copy-warning { margin-top: 7px; padding-top: 6px; border-top: 1px solid #e1e8ed; font-size: 7px; color: #61758a; }
+.qdms-browser-print { background: #e8edf3; }
+.qdms-print-toolbar { display: none; }
+.qdms-print-tip { display: none; }
+.qdms-browser-print .qdms-print-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; margin: 15px auto; padding: 11px 13px; border-radius: 6px; max-width: 980px; color: white; background: #183f5d; font-family: Arial,sans-serif; }
+.qdms-print-toolbar span { color: #cbdde9; }
+.qdms-print-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.qdms-print-actions a, .qdms-print-actions button { background: white; color: #1b5175; text-decoration: none; border: 1px solid #b7cadb; border-radius: 4px; padding: 7px 10px; cursor: pointer; }
+.qdms-print-alert { max-width: 980px; margin: 12px auto; padding: 8px 12px; background: #fff1df; border: 1px solid #dab17a; border-radius: 4px; }
+.qdms-print-alert.is-error { background: #ffe6e6; border-color: #d08a8a; }
+.qdms-browser-print .qdms-print-header, .qdms-browser-print .qdms-print-main, .qdms-browser-print .qdms-print-footer { width: 210mm; max-width: calc(100% - 24px); margin-left: auto; margin-right: auto; background: white; padding-left: 13mm; padding-right: 13mm; }
+.qdms-browser-print .qdms-print-header { height: auto; margin-top: 14px; padding-top: 12mm; padding-bottom: 6mm; }
+.qdms-browser-print .qdms-print-main { padding-top: 6mm; padding-bottom: 10mm; min-height: 200mm; }
+.qdms-browser-print .qdms-print-footer { padding-top: 6mm; padding-bottom: 13mm; margin-bottom: 25px; }
+@media print {
+    .qdms-browser-print { background: white; }
+    .qdms-print-toolbar, .qdms-print-alert, .qdms-print-tip { display: none !important; }
+    .qdms-browser-print .qdms-print-header { position: fixed; top: -30mm; left: 0; right: 0; width: 100%; max-width: 100%; height: 27mm; margin: 0; padding: 0; }
+    .qdms-browser-print .qdms-print-main { width: 100%; max-width: 100%; min-height: 0; margin: 0; padding: 0; }
+    .qdms-browser-print .qdms-print-footer { position: fixed; bottom: -16mm; left: 0; right: 0; width: 100%; max-width: 100%; height: 12mm; margin: 0; padding: 4px 27mm 0 0; }
+    .qdms-date-table, .qdms-data-table th, .qdms-draft-banner, .qdms-integrity-banner, .qdms-obsolete-banner, .qdms-signatures h3 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* V2.2: controlled page width. The PDF canvas is the only source for page numbering. */
+.qdms-print-article, .qdms-print-main, .qdms-heading, .qdms-paragraph, .qdms-field { max-width:100%; }
+.qdms-identity { margin:0; }
+.qdms-print-article { margin-top: 3mm; }
+.qdms-paragraph { word-wrap: break-word; white-space: normal; }
+.qdms-data-table td, .qdms-data-table th { word-wrap: break-word; white-space: normal; vertical-align: top; padding: 3px 4px; }
+.qdms-data-table tr { page-break-inside: avoid; }
+.qdms-print-article a { word-wrap: break-word; white-space: normal; }
+.qdms-browser-print .qdms-print-main, .qdms-browser-print .qdms-print-header, .qdms-browser-print .qdms-print-footer { width:210mm; max-width:100%; box-sizing:border-box; }
+@media print { .qdms-data-table tr { page-break-inside: avoid; } }
+
+/* V2.2.1 hotfix - force physical page margin geometry on every page.
+   The first-page signoff uses h-94..h-66 and all page numbers use h-33,
+   so document text must end before h-118pt. */
+@page {
+  margin-top: 108pt;
+  margin-right: 43pt;
+  margin-bottom: 118pt;
+  margin-left: 43pt;
+}
+.qdms-pdf .qdms-print-header {
+  position: fixed;
+  top: -98pt;
+  left: 0;
+  right: 0;
+  height: 83pt;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.qdms-pdf .qdms-print-main,
+.qdms-pdf .qdms-print-article {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.qdms-pdf .qdms-print-main { margin-top: 0; margin-bottom: 0; }
+.qdms-pdf .qdms-print-article { margin-top: 3mm; }
+
+
+/* V2.2.3: Dompdf canvas handles per-page header/footers; HTML header is not printed. */
+@page { margin: 108pt 43pt 125pt 43pt; }
+.qdms-pdf .qdms-print-header, .qdms-pdf .qdms-print-footer { display:none !important; }
+.qdms-pdf .qdms-print-main, .qdms-pdf .qdms-print-article { width:100% !important; max-width:100% !important; margin:0; padding:0; }
+.qdms-pdf .qdms-print-article { margin-top:0; }
+.qdms-pdf .qdms-heading { page-break-after:avoid; }
+.qdms-pdf .qdms-list-line { page-break-inside:auto; }
+.qdms-pdf .qdms-data-table { width:100%; table-layout:fixed; }
+.qdms-pdf .qdms-data-table th,.qdms-pdf .qdms-data-table td { word-wrap:break-word; overflow-wrap:break-word; white-space:normal; }
+.qdms-pdf .qdms-long-source-line { margin:0 0 4px; white-space:normal; }

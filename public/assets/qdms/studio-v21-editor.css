@@ -1,0 +1,8 @@
+/* MK QDMS Studio 2.1 - uninterrupted document editor preview */
+.qdms-v15-paper{width:100%;max-width:100%;min-height:280px;height:auto;overflow:visible;word-wrap:break-word;overflow-wrap:anywhere;box-shadow:none;background:#fff;border:1px solid #d8e1eb;padding:18px;}
+.qdms-v15-preview-sticky{position:static!important;}
+.qdms-v15-paper .table-responsive{overflow-x:auto;max-width:100%;}
+.qdms-v15-paper table{width:100%;max-width:100%;table-layout:fixed;overflow-wrap:anywhere;}
+.qdms-rich-textarea{min-height:125px;}
+.qdms-type-select{width:auto;min-width:90px;max-width:175px;}
+.qdms-preview-heading{overflow-wrap:anywhere;}

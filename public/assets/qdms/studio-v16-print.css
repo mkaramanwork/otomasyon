@@ -1,0 +1,83 @@
+/* QDMS V1.6 - standalone A4 print + Dompdf-safe export. No remote resources. */
+@page { size: A4 portrait; margin: 41mm 15mm 27mm; }
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+body { color: #1b2b3c; font-family: DejaVu Sans, Arial, sans-serif; font-size: 10px; line-height: 1.58; }
+table { border-collapse: collapse; width: 100%; }
+a { color: #1c548b; text-decoration: underline; }
+.qdms-print-header { height: 31mm; }
+.qdms-identity { table-layout: fixed; height: 100%; border: 1px solid #8295a9; }
+.qdms-identity td { vertical-align: middle; }
+.qdms-brand-cell { width: 18%; border-right: 1px solid #bac4ce; text-align: center; padding: 7px; }
+.qdms-logo { max-width: 90px; max-height: 76px; }
+.qdms-logo-placeholder { display: inline-block; font-size: 16px; font-weight: bold; line-height: 1.15; letter-spacing: 1px; color: #536d88; }
+.qdms-title-cell { width: 55%; text-align: center; padding: 6px 13px; }
+.qdms-organization { color: #56718b; font-size: 9px; letter-spacing: .5px; font-weight: bold; }
+.qdms-form-title { font-weight: bold; font-size: 13px; line-height: 1.32; margin: 4px 0; overflow-wrap: anywhere; }
+.qdms-unit { color: #627487; font-size: 9px; }
+.qdms-id-cell { width: 27%; font-size: 8px; }
+.qdms-id-cell > div { border-bottom: 1px solid #bac4ce; padding: 4px 7px; }
+.qdms-id-cell > div:last-child { border-bottom: none; }
+.qdms-id-cell span { display: block; color: #577087; font-size: 7px; }
+.qdms-id-cell strong { display: block; color: #172e45; font-size: 9px; overflow-wrap: anywhere; }
+.qdms-print-footer { font-size: 8px; color: #647789; border-top: 1px solid #c2ccd6; padding-top: 5px; }
+.qdms-print-footer span { display: inline-block; padding-right: 11px; }
+.qdms-browser-page-note { display: none !important; }
+.qdms-pdf .qdms-print-header { position: fixed; top: -36mm; left: 0; right: 0; }
+.qdms-pdf .qdms-print-footer { position: fixed; bottom: -20mm; left: 0; right: 0; padding-right: 36mm; }
+.qdms-print-main { width: 100%; }
+.qdms-date-table { table-layout: fixed; border: 1px solid #bac6d1; background: #f1f5f9; }
+.qdms-date-table td { width: 25%; padding: 7px 9px; border-right: 1px solid #c4ced8; vertical-align: top; }
+.qdms-date-table td:last-child { border-right: 0; }
+.qdms-date-table span { display: block; color: #607286; font-size: 8px; }
+.qdms-date-table strong { display: block; font-size: 10px; margin-top: 2px; }
+.qdms-draft-banner, .qdms-integrity-banner { margin: 0 0 9px; padding: 7px 10px; text-align: center; font-size: 9px; font-weight: bold; letter-spacing: .4px; }
+.qdms-draft-banner { background: #fff1dc; color: #8a4c02; border: 1px solid #efc278; }
+.qdms-integrity-banner { background: #fee8e8; color: #a51919; border: 2px solid #bd3838; }
+.qdms-print-article { margin-top: 14px; min-height: 100mm; }
+.qdms-heading { font-weight: bold; color: #173b5e; margin: 12px 0 4px; page-break-after: avoid; break-after: avoid; }
+.qdms-heading-1 { font-size: 13px; border-bottom: 1px solid #d4e0e9; padding-bottom: 3px; }
+.qdms-heading-2 { font-size: 11.5px; }
+.qdms-heading-3 { font-size: 10.5px; }
+.qdms-heading-4 { font-size: 10px; }
+.qdms-paragraph { margin: 5px 0 10px; white-space: normal; overflow-wrap: anywhere; }
+.qdms-list { margin: 6px 0 10px; }
+.qdms-list-line { margin: 3px 0; page-break-inside: avoid; }
+.qdms-list-bullet { display: inline-block; min-width: 20px; font-weight: bold; }
+.qdms-data-table { table-layout: fixed; margin: 9px 0 13px; width: 100%; }
+.qdms-data-table th, .qdms-data-table td { border: 1px solid #abb9c5; padding: 6px 7px; text-align: left; vertical-align: top; word-wrap: break-word; }
+.qdms-data-table th { color: #223e56; background: #eaf0f5; font-weight: bold; }
+.qdms-data-table thead { display: table-header-group; }
+.qdms-data-table tr { page-break-inside: avoid; }
+.qdms-field { margin: 6px 0; }
+.qdms-divider { border: 0; border-top: 1px solid #acbccc; margin: 12px 0; }
+.qdms-page-break { display: block; page-break-before: always; break-before: page; height: 0; }
+.qdms-plain-text { white-space: pre-wrap; }
+.qdms-signatures { margin-top: 18px; page-break-inside: avoid; }
+.qdms-signatures h3 { font-size: 9px; background: #e7eef5; padding: 8px 9px; margin: 0; border: 1px solid #abb9c5; }
+.qdms-signoff-table { table-layout: fixed; border: 1px solid #abb9c5; }
+.qdms-signoff-table td { width: 25%; height: 67px; vertical-align: top; padding: 8px 5px; border-right: 1px solid #abb9c5; text-align: center; }
+.qdms-sign-role, .qdms-sign-name, .qdms-sign-date { display: block; margin-bottom: 4px; }
+.qdms-sign-role { font-size: 8px; color: #385872; text-transform: uppercase; }
+.qdms-sign-name { font-size: 9px; font-weight: bold; }
+.qdms-sign-date { font-size: 8px; color: #6b7b8c; }
+.qdms-copy-warning { font-size: 8px; color: #718294; border-top: 1px solid #e1e8ed; padding-top: 7px; margin: 10px 0 0; }
+.qdms-browser-print { background: #e9eef3; }
+.qdms-browser-print .qdms-print-toolbar { max-width: 960px; margin: 16px auto 0; background: #173f60; padding: 11px 16px; color: white; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; gap: 15px; font-family: Arial, sans-serif; }
+.qdms-print-toolbar span { font-size: 12px; color: #d2e5f4; }
+.qdms-print-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.qdms-print-actions a, .qdms-print-actions button { border: 1px solid #dbe7f1; background: #fff; color: #1d4e75; border-radius: 4px; padding: 7px 11px; font-size: 12px; font-weight: bold; cursor: pointer; text-decoration: none; }
+.qdms-print-alert { max-width: 960px; margin: 12px auto; padding: 9px 13px; border-radius: 4px; font-size: 12px; background: #fff5e8; border: 1px solid #f0bd7e; }
+.qdms-print-alert.is-error { background: #ffe9e9; border-color: #cf6666; }
+.qdms-print-tip { max-width: 960px; margin: 10px auto 0; color: #435b70; font-size: 12px; }
+.qdms-browser-print .qdms-print-header { width: 210mm; max-width: 100%; height: auto; margin: 20px auto 0; padding: 15mm 15mm 0; background: white; }
+.qdms-browser-print .qdms-print-main { width: 210mm; max-width: 100%; min-height: 230mm; margin: 0 auto; padding: 12mm 15mm 15mm; background: white; }
+.qdms-browser-print .qdms-print-footer { width: 210mm; max-width: 100%; margin: 0 auto 30px; padding: 10px 15mm 16px; background: white; }
+@media print {
+    .qdms-print-toolbar, .qdms-print-alert, .qdms-print-tip { display: none !important; }
+    .qdms-browser-print { background: #fff; }
+    .qdms-browser-print .qdms-print-header { position: fixed; left: 0; right: 0; top: -36mm; width: auto; max-width: none; margin: 0; padding: 0; height: 31mm; }
+    .qdms-browser-print .qdms-print-main { width: auto; max-width: none; min-height: 0; margin: 0; padding: 0; }
+    .qdms-browser-print .qdms-print-footer { position: fixed; left: 0; right: 0; bottom: -20mm; width: auto; max-width: none; margin: 0; padding: 0 28mm 0 0; }
+    .qdms-date-table, .qdms-data-table th, .qdms-draft-banner, .qdms-integrity-banner, .qdms-signatures h3 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

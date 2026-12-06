@@ -1,0 +1,128 @@
+/* MK QDMS Studio V1.5.3 — controlled-document identity and sign-off layout.
+   Isolated under public/assets/qdms to avoid /qdms route conflicts. */
+.qdms-document-view { background: #f4f6fa; }
+.qdms-document-view .card-body { background: #f4f6fa; }
+.qdms-control-paper {
+    width: 100%; max-width: 940px; min-height: 940px;
+    background: #fff; border: 1px solid #d3dbe5;
+    box-shadow: 0 13px 36px rgba(29, 49, 79, .10);
+    padding: 30px 35px 24px; color: #18263b;
+    font-family: Arial, 'Segoe UI', sans-serif;
+    overflow-wrap: anywhere;
+}
+.qdms-control-header {
+    display: grid; grid-template-columns: 100px minmax(0, 1fr) 190px;
+    align-items: stretch; border: 1.5px solid #40566d;
+}
+.qdms-control-logo {
+    min-height: 116px; border-right: 1px solid #bdc8d2;
+    display: flex; align-items: center; justify-content: center; padding: 12px;
+}
+.qdms-control-logo img { max-height: 78px; max-width: 95px; object-fit: contain; }
+.qdms-control-logo-placeholder {
+    font-size: 18px; font-weight: 800; letter-spacing: .08em;
+    line-height: 1.15; text-align: center; color: #66788b;
+}
+.qdms-control-headline {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 14px 20px; text-align: center;
+}
+.qdms-control-eyebrow {
+    font-size: 9px; letter-spacing: .13em; font-weight: 800;
+    text-transform: uppercase; color: #60758d;
+}
+.qdms-control-headline h2 {
+    font-size: 18px; margin: 10px 0 7px; line-height: 1.22;
+    font-weight: 800; color: #1a334d; overflow-wrap: anywhere;
+}
+.qdms-control-subtitle { color: #5c7086; font-size: 11px; }
+.qdms-control-facts { border-left: 1px solid #bdc8d2; font-size: 11px; }
+.qdms-control-facts > div {
+    display: grid; grid-template-columns: 70px minmax(0, 1fr);
+    align-items: center; min-height: 38px; border-bottom: 1px solid #bdc8d2;
+}
+.qdms-control-facts > div:last-child { border-bottom: none; }
+.qdms-control-facts span { padding: 7px; color: #64768a; }
+.qdms-control-facts strong { padding: 7px; font-size: 11px; }
+.qdms-control-dates {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid #bdc8d2; border-top: none; background: #f7f9fc;
+}
+.qdms-control-dates > div {
+    padding: 11px 12px; border-right: 1px solid #bdc8d2;
+    display: flex; flex-direction: column; gap: 5px;
+}
+.qdms-control-dates > div:last-child { border-right: 0; }
+.qdms-control-dates span { color: #62778d; font-size: 10px; }
+.qdms-control-dates strong { color: #1d3044; font-size: 11px; }
+.qdms-control-document-body {
+    min-height: 410px; padding: 28px 4px 36px;
+    font-size: 12px; line-height: 1.7; color: #24364a;
+}
+.qdms-control-document-body .qdms-preview-table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+}
+.qdms-control-document-body .qdms-preview-table th,
+.qdms-control-document-body .qdms-preview-table td {
+    border: 1px solid #bec8d4; padding: 6px 8px; vertical-align: top;
+}
+.qdms-control-document-body .qdms-preview-table th { background: #edf1f6; }
+.qdms-control-footer-title {
+    background: #e8edf3; border: 1px solid #9eb0c3; border-bottom: none;
+    font-size: 10px; font-weight: 800; letter-spacing: .08em;
+    color: #344c62; padding: 9px 13px;
+}
+.qdms-control-signoffs { margin-top: 32px; break-inside: avoid; page-break-inside: avoid; }
+.qdms-control-signoff-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #9eb0c3; }
+.qdms-control-signoff {
+    min-height: 116px; border-right: 1px solid #c4ced8;
+    display: flex; flex-direction: column; text-align: center;
+    padding: 12px 7px; gap: 7px;
+}
+.qdms-control-signoff:last-child { border-right: 0; }
+.qdms-control-signoff-role { font-size: 11px; text-transform: uppercase; font-weight: 800; color: #39516b; }
+.qdms-control-signoff-name { font-size: 12px; font-weight: 700; color: #25364b; }
+.qdms-control-signoff-date { font-size: 10px; color: #748398; }
+.qdms-control-signoff.is-complete .qdms-control-signoff-date { color: #286342; font-weight: 700; }
+.qdms-control-signoff-note { font-size: 9px; color: #6b7788; line-height: 1.35; }
+.qdms-control-disclaimer {
+    margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; font-size: 9px; color: #7e8c9a;
+    border-top: 1px solid #d9dfe7; padding-top: 8px;
+}
+@media (max-width: 680px) {
+    .qdms-control-paper { padding: 12px; min-height: 700px; }
+    .qdms-control-header { grid-template-columns: 76px minmax(0,1fr); }
+    .qdms-control-logo { min-height: 90px; }
+    .qdms-control-facts { grid-column: 1 / -1; border-left: none; border-top: 1px solid #bdc8d2; }
+    .qdms-control-facts > div { grid-template-columns: 100px 1fr; }
+    .qdms-control-dates { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .qdms-control-dates > div:nth-child(2) { border-right: 0; }
+    .qdms-control-dates > div:nth-child(-n+2) { border-bottom: 1px solid #bdc8d2; }
+    .qdms-control-signoff-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .qdms-control-signoff:nth-child(2) { border-right: 0; }
+    .qdms-control-signoff:nth-child(-n+2) { border-bottom: 1px solid #c4ced8; }
+}
+@page { size: A4 portrait; margin: 15mm; }
+@media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
+    body * { visibility: hidden !important; }
+    #qdms-printable-document, #qdms-printable-document * { visibility: visible !important; }
+    #qdms-printable-document {
+        position: absolute; left: 0; top: 0; width: 100%; max-width: none;
+        min-height: 0; padding: 0; border: 0; box-shadow: none;
+        background: white; font-size: 10pt; overflow: visible;
+    }
+    #qdms-printable-document .qdms-control-header,
+    #qdms-printable-document .qdms-control-dates,
+    #qdms-printable-document .qdms-control-signoff-grid,
+    #qdms-printable-document .qdms-control-footer-title {
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    #qdms-printable-document .qdms-control-signoffs {
+        break-inside: avoid; page-break-inside: avoid;
+    }
+    #qdms-printable-document .qdms-preview-heading { break-after: avoid; page-break-after: avoid; }
+    #qdms-printable-document .qdms-preview-table tr { break-inside: avoid; }
+    .no-print { display: none !important; }
+}
