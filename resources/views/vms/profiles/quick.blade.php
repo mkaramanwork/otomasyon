@@ -1,0 +1,9 @@
+@extends('vms.workspace.shell')
+@section('workspace')
+@php $a=$catalog[$key];$h=config('vms_ui.help')[$key]??null;$labels=config('vms_ui.labels'); @endphp
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0">{{ $a['title'] }} — Hızlı hesaplama</h2><a class="btn btn-outline-secondary" href="{{ route('vms.statistics.index') }}">Kataloğa dön</a></div>
+<div class="card"><div class="card-body"><p>{{ $h[0]??$a['notes'] }}</p>@if($h)<p class="mb-1"><strong>Gerekli veri:</strong> {{ $h[1] }}</p><p class="mb-0"><strong>Yorum:</strong> {{ $h[2] }}</p>@endif</div></div>
+<form method="POST" action="{{ route('vms.statistics.run',['algorithm'=>$key]) }}">@csrf<input type="hidden" name="algorithm" value="{{ $key }}"><div class="card"><div class="card-body">@include('vms.profiles.editor',['inputText'=>old('input_json',json_encode($input,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)),'example'=>$a['example'],'algorithm'=>$key])<small class="text-secondary">Hızlı hesaplama deneme amaçlıdır; sonuç çalışma kaydına kaydedilmez. Kalıcı kayıt için hesaplama profili kullanın.</small></div><div class="card-footer"><button class="btn btn-primary">Hesapla</button></div></div></form>
+@if($out)<div class="card"><div class="card-header"><strong>Hesaplanan sonuç</strong> <span class="badge text-bg-secondary">{{ strtoupper($out['engine']) }} {{ $out['version'] }}</span></div><div class="card-body table-responsive"><table class="table table-sm"><tbody>@foreach($out['metrics'] as $k=>$v)<tr><th>{{ $labels[$k]??$k }}</th><td class="text-break">{{ is_array($v)?json_encode($v,JSON_UNESCAPED_UNICODE):($v===null?'Değerlendirilemedi':(is_bool($v)?($v?'Evet':'Hayır'):$v)) }}</td></tr>@endforeach</tbody></table><small class="text-secondary">Teknik değerlendirme gereklidir; kayıt oluşturulmadı.</small></div></div>@endif
+@include('vms.profiles.editor-script')
+@endsection

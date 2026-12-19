@@ -1,0 +1,1529 @@
+{
+  "repeatability": {
+    "group": "Kesinlik",
+    "title": "Tekrarlanabilirlik",
+    "example": {
+      "values": [
+        45.21,
+        45.25,
+        45.19,
+        45.23,
+        45.24,
+        45.2
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Aynı koşullar; RSD sıfıra yakın ortalamada uygun olmayabilir. r tahmini standart limit değildir.",
+    "metrics": [
+      "sd",
+      "rsd_percent",
+      "repeatability_limit_estimate",
+      "n",
+      "mean"
+    ],
+    "status": "preview"
+  },
+  "descriptive": {
+    "group": "İstatistik",
+    "title": "Tanımlayıcı istatistik",
+    "example": {
+      "values": [
+        45.21,
+        45.25,
+        45.19,
+        45.23,
+        45.24,
+        45.2
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Ortalama güven aralığı bağımsız, yaklaşık normal veri varsayar.",
+    "metrics": [
+      "mean",
+      "sd",
+      "rsd_percent",
+      "n"
+    ],
+    "status": "preview"
+  },
+  "intermediate_precision": {
+    "group": "Kesinlik",
+    "title": "Ara kesinlik — dengeli tek faktör",
+    "example": {
+      "groups": [
+        [
+          45.21,
+          45.25
+        ],
+        [
+          45.32,
+          45.28
+        ],
+        [
+          45.18,
+          45.22
+        ]
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Her grup eşit tekrar; rastgele tek faktör. Gün/cihaz/analist etkileri ayrı ayrıştırılmaz.",
+    "metrics": [
+      "sd_intermediate",
+      "rsd_ip_percent",
+      "sd_repeatability"
+    ],
+    "status": "preview"
+  },
+  "bias": {
+    "group": "Validasyon",
+    "title": "Doğruluk / Bias",
+    "example": {
+      "values": [
+        45.21,
+        45.25,
+        45.19,
+        45.23,
+        45.24,
+        45.2
+      ],
+      "alpha": 0.05,
+      "reference": 45.2,
+      "u_reference": 0.01
+    },
+    "notes": "Referans standart belirsizliği (U/k), bağımsız ortalama. Bias oranı tek başına kabul kararı değildir.",
+    "metrics": [
+      "bias",
+      "bias_percent",
+      "u_bias",
+      "bias_ratio"
+    ],
+    "status": "preview"
+  },
+  "recovery": {
+    "group": "Validasyon",
+    "title": "Geri kazanım",
+    "example": {
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "spiked": [
+        14.8,
+        15.1,
+        15.0
+      ],
+      "added": [
+        5,
+        5,
+        5
+      ]
+    },
+    "notes": "Eşleşmiş ölçümler, aynı birim; hacim/seyreltme önceden düzeltilmiş olmalı.",
+    "metrics": [
+      "mean_recovery",
+      "sd"
+    ],
+    "status": "preview"
+  },
+  "linearity": {
+    "group": "Validasyon",
+    "title": "Doğrusallık / OLS / Lack-of-fit",
+    "example": {
+      "x": [
+        0,
+        0,
+        10,
+        10,
+        20,
+        20,
+        30,
+        30
+      ],
+      "y": [
+        0.01,
+        0.02,
+        0.21,
+        0.2,
+        0.4,
+        0.41,
+        0.6,
+        0.62
+      ]
+    },
+    "notes": "R² tek başına yeterli değildir; bağımsız, homojen varyanslı kalıntılar; lack-of-fit için tekrarlı seviyeler.",
+    "metrics": [
+      "r_squared",
+      "slope",
+      "intercept",
+      "syx",
+      "lack_of_fit_p"
+    ],
+    "status": "preview"
+  },
+  "lod_loq": {
+    "group": "Validasyon",
+    "title": "LOD / LOQ tahmini",
+    "example": {
+      "values": [
+        0.01,
+        0.02,
+        0.01,
+        0.03,
+        0.02,
+        0.01
+      ],
+      "slope": 1,
+      "dilution": 1,
+      "lod_multiplier": 3,
+      "loq_multiplier": 10
+    },
+    "notes": "Düşük seviye/blank SD; cevap birimindeyse pozitif kalibrasyon eğimi; deneysel doğrulama şart.",
+    "metrics": [
+      "lod",
+      "loq"
+    ],
+    "status": "preview"
+  },
+  "gum": {
+    "group": "Belirsizlik",
+    "title": "GUM — korelasyonlu yayılım",
+    "example": {
+      "standard_uncertainties": [
+        0.01,
+        0.02
+      ],
+      "sensitivities": [
+        1,
+        1
+      ],
+      "k": 2
+    },
+    "notes": "Standart belirsizlikler ve hassasiyet katsayıları aynı çıktı birimine dönüştürülmüş olmalı. İsteğe bağlı correlation matrisi.",
+    "metrics": [
+      "uc",
+      "U"
+    ],
+    "status": "preview"
+  },
+  "nordtest": {
+    "group": "Belirsizlik",
+    "title": "Nordtest — bileşen birleştirme",
+    "example": {
+      "u_rw": 0.02,
+      "u_bias": 0.01,
+      "k": 2
+    },
+    "notes": "u_rw ve u_bias önceden uygun şekilde hesaplanmış, bağımsız ve aynı birimde.",
+    "metrics": [
+      "uc",
+      "U"
+    ],
+    "status": "preview"
+  },
+  "gravimetric": {
+    "group": "Fiziksel / kimyasal",
+    "title": "Nem / kül / kalıntı",
+    "example": {
+      "m0": 10,
+      "m1": 20,
+      "m2": 18
+    },
+    "notes": "Kütleler aynı birimde; metot blank düzeltmesini ayrıca gerektirebilir.",
+    "metrics": [
+      "loss_percent",
+      "residue_percent"
+    ],
+    "status": "preview"
+  },
+  "suspended_solids": {
+    "group": "Fiziksel / kimyasal",
+    "title": "Askıda katı madde",
+    "example": {
+      "m0_mg": 100,
+      "m2_mg": 105,
+      "blank_mg": 0.2,
+      "volume_ml": 100
+    },
+    "notes": "Kütle mg, hacim mL.",
+    "metrics": [
+      "mg_per_l"
+    ],
+    "status": "preview"
+  },
+  "qualitative": {
+    "group": "Validasyon",
+    "title": "Nitel değerlendirme",
+    "example": {
+      "tp": 48,
+      "tn": 49,
+      "fp": 1,
+      "fn": 2
+    },
+    "notes": "Oranlar 0–1; referans sınıfı bilinen bağımsız numuneler.",
+    "metrics": [
+      "sensitivity",
+      "specificity",
+      "accuracy",
+      "kappa"
+    ],
+    "status": "preview"
+  },
+  "grubbs": {
+    "group": "Aykırı değer",
+    "title": "Grubbs — iki yönlü tek aykırı",
+    "example": {
+      "values": [
+        45.21,
+        45.25,
+        45.19,
+        45.23,
+        45.24,
+        45.2,
+        46.8
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Yaklaşık normal dağılım, tek aykırı şüphesi. Veri silinmez.",
+    "metrics": [
+      "G",
+      "critical",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "cochran": {
+    "group": "Aykırı değer",
+    "title": "Cochran C — üst varyans",
+    "example": {
+      "groups": [
+        [
+          45.21,
+          45.25
+        ],
+        [
+          45.32,
+          45.28
+        ],
+        [
+          45.18,
+          45.22
+        ]
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Bağımsız normal gruplar, eşit tekrar; F tabanlı kritik değer yaklaşımı. Veri silinmez.",
+    "metrics": [
+      "C",
+      "critical"
+    ],
+    "status": "preview"
+  },
+  "bland_altman": {
+    "group": "Karşılaştırma",
+    "title": "Bland–Altman",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Eşleşmiş bağımsız farklar; normal farklar ve sabit varyans.",
+    "metrics": [
+      "mean_difference",
+      "loa_low",
+      "loa_high"
+    ],
+    "status": "preview"
+  },
+  "pt_z": {
+    "group": "Yeterlilik",
+    "title": "PT z-score",
+    "example": {
+      "result": 101,
+      "assigned": 100,
+      "sigma_pt": 2
+    },
+    "notes": "Atanmış değer ve yeterlilik değerlendirme standart sapması aynı birimde.",
+    "metrics": [
+      "z"
+    ],
+    "status": "preview"
+  },
+  "formula": {
+    "group": "Fiziksel / kimyasal",
+    "title": "Özel matematiksel formül",
+    "example": {
+      "expression": "(V-B)*C*M/m",
+      "variables": {
+        "V": 0.0713,
+        "B": 0,
+        "C": 0.1,
+        "M": 56.1056,
+        "m": 20
+      }
+    },
+    "notes": "Güvenli aritmetik; birim kontrolü manuel. ^ yerine **.",
+    "metrics": [
+      "value"
+    ],
+    "status": "preview"
+  },
+  "shapiro": {
+    "group": "Normal dağılım",
+    "title": "Shapiro–Wilk",
+    "example": {
+      "values": [
+        1,
+        2,
+        2.2,
+        3,
+        3.2,
+        4,
+        4.1,
+        5,
+        5.4,
+        6,
+        6.2,
+        7
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Bağımsız veri; p-değeri normal dağılımın kanıtı değildir. Küçük örneklemde güç sınırlıdır.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "dagostino": {
+    "group": "Normal dağılım",
+    "title": "D’Agostino K²",
+    "example": {
+      "values": [
+        1,
+        2,
+        2.2,
+        3,
+        3.2,
+        4,
+        4.1,
+        5,
+        5.4,
+        6,
+        6.2,
+        7
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Bağımsız veri; p-değeri normal dağılımın kanıtı değildir. Küçük örneklemde güç sınırlıdır.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "jarque_bera": {
+    "group": "Normal dağılım",
+    "title": "Jarque–Bera",
+    "example": {
+      "values": [
+        1,
+        2,
+        2.2,
+        3,
+        3.2,
+        4,
+        4.1,
+        5,
+        5.4,
+        6,
+        6.2,
+        7
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Bağımsız veri; p-değeri normal dağılımın kanıtı değildir. Küçük örneklemde güç sınırlıdır.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "t_ind": {
+    "group": "Hipotez / korelasyon",
+    "title": "Bağımsız t-testi",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "t_welch": {
+    "group": "Hipotez / korelasyon",
+    "title": "Welch t-testi",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "t_paired": {
+    "group": "Hipotez / korelasyon",
+    "title": "Eşleştirilmiş t-testi",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "mann_whitney": {
+    "group": "Hipotez / korelasyon",
+    "title": "Mann–Whitney U",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "wilcoxon": {
+    "group": "Hipotez / korelasyon",
+    "title": "Wilcoxon",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "pearson": {
+    "group": "Hipotez / korelasyon",
+    "title": "Pearson",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "spearman": {
+    "group": "Hipotez / korelasyon",
+    "title": "Spearman",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "kendall": {
+    "group": "Hipotez / korelasyon",
+    "title": "Kendall",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "levene": {
+    "group": "Hipotez / korelasyon",
+    "title": "Levene",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "bartlett": {
+    "group": "Hipotez / korelasyon",
+    "title": "Bartlett",
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1.1,
+        2.2,
+        2.8,
+        4.1,
+        5.2,
+        6.3
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Test varsayımları ve bağımsız/eşleşmiş tasarım teknik olarak kontrol edilmelidir.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "t_one": {
+    "group": "Hipotez / korelasyon",
+    "title": "Tek örneklem t-testi",
+    "example": {
+      "x": [
+        10,
+        11,
+        9,
+        10,
+        11
+      ],
+      "reference": 10,
+      "alpha": 0.05
+    },
+    "notes": "Bağımsız yaklaşık normal veri; referans belirsizliği hesaba katılmaz.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "anova": {
+    "group": "Grup analizi",
+    "title": "Tek yönlü ANOVA",
+    "example": {
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "alpha": 0.05
+    },
+    "notes": "ANOVA/Kruskal bağımsız gruplar; Friedman eşleşmiş bloklar.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "kruskal": {
+    "group": "Grup analizi",
+    "title": "Kruskal–Wallis",
+    "example": {
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "alpha": 0.05
+    },
+    "notes": "ANOVA/Kruskal bağımsız gruplar; Friedman eşleşmiş bloklar.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "friedman": {
+    "group": "Grup analizi",
+    "title": "Friedman",
+    "example": {
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "alpha": 0.05
+    },
+    "notes": "ANOVA/Kruskal bağımsız gruplar; Friedman eşleşmiş bloklar.",
+    "metrics": [
+      "statistic",
+      "p_value"
+    ],
+    "status": "preview"
+  },
+  "planned_37": {
+    "group": "Validasyon",
+    "title": "Matris etkisi",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_39": {
+    "group": "Validasyon",
+    "title": "Stabilite",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_41": {
+    "group": "Validasyon",
+    "title": "Yeniden üretilebilirlik",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_42": {
+    "group": "Validasyon",
+    "title": "Numune alma validasyonu",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_43": {
+    "group": "Aykırı değer",
+    "title": "Dixon Q",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_45": {
+    "group": "Aykırı değer",
+    "title": "Tietjen–Moore",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_46": {
+    "group": "Aykırı değer",
+    "title": "Hampel",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_47": {
+    "group": "Aykırı değer",
+    "title": "Modified Z-score",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_48": {
+    "group": "Aykırı değer",
+    "title": "Tukey IQR",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_49": {
+    "group": "Aykırı değer",
+    "title": "Mandel h/k",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_50": {
+    "group": "Belirsizlik",
+    "title": "Monte Carlo",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_52": {
+    "group": "Belirsizlik",
+    "title": "Otomatik türev",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_54": {
+    "group": "Belirsizlik",
+    "title": "Bootstrap",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_55": {
+    "group": "Belirsizlik",
+    "title": "Numune alma belirsizliği",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_56": {
+    "group": "Belirsizlik",
+    "title": "Ters kalibrasyon",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_57": {
+    "group": "Grup analizi",
+    "title": "İki yönlü ANOVA",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_58": {
+    "group": "Grup analizi",
+    "title": "Nested ANOVA",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_59": {
+    "group": "Grup analizi",
+    "title": "Mixed effects",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_60": {
+    "group": "Grup analizi",
+    "title": "Gage R&R",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_61": {
+    "group": "Grup analizi",
+    "title": "Tukey HSD",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_62": {
+    "group": "Grup analizi",
+    "title": "Games–Howell",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_63": {
+    "group": "Grup analizi",
+    "title": "Deney tasarımı / DoE",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_64": {
+    "group": "Karşılaştırma",
+    "title": "Deming",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_65": {
+    "group": "Karşılaştırma",
+    "title": "Passing–Bablok",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_66": {
+    "group": "Karşılaştırma",
+    "title": "Ağırlıklı regresyon",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_67": {
+    "group": "Karşılaştırma",
+    "title": "TOST",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_68": {
+    "group": "Kalite kontrol",
+    "title": "I-MR",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_69": {
+    "group": "Kalite kontrol",
+    "title": "Xbar-R",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_70": {
+    "group": "Kalite kontrol",
+    "title": "Xbar-S",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_71": {
+    "group": "Kalite kontrol",
+    "title": "Levey–Jennings",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_72": {
+    "group": "Kalite kontrol",
+    "title": "CUSUM",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_73": {
+    "group": "Kalite kontrol",
+    "title": "EWMA",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_74": {
+    "group": "Kalite kontrol",
+    "title": "Westgard",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_75": {
+    "group": "Kalite kontrol",
+    "title": "Nelson",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_76": {
+    "group": "Kalite kontrol",
+    "title": "Cp/Cpk",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_77": {
+    "group": "Kalite kontrol",
+    "title": "p/np/c/u kartları",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "planned_78": {
+    "group": "Yeterlilik",
+    "title": "z-prime",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı; teknik doğrulama sonrası açılacak.",
+    "example": {},
+    "metrics": []
+  },
+  "generalized_esd": {
+    "group": "Aykırı değer",
+    "title": "Generalized ESD / Rosner",
+    "status": "preview",
+    "example": {
+      "values": [
+        10,
+        10.1,
+        9.9,
+        10.2,
+        10.1,
+        10,
+        9.8,
+        10,
+        14,
+        15
+      ],
+      "max_outliers": 2,
+      "alpha": 0.05
+    },
+    "notes": "Yaklaşık normal dağılım; önceden belirlenen maksimum aykırı sayısı. Veri silinmez.",
+    "metrics": [
+      "suspected_count"
+    ]
+  },
+  "selectivity": {
+    "group": "Validasyon",
+    "title": "Seçicilik — eşleştirilmiş girişim etkisi",
+    "status": "preview",
+    "example": {
+      "control": [
+        10,
+        10.1,
+        9.9,
+        10.2
+      ],
+      "interference": [
+        10.2,
+        10.2,
+        10.1,
+        10.4
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Aynı numunelerin girişimli ve girişimsiz sonuçları; eşdeğerlik/kabul limiti ayrıca belirlenir.",
+    "metrics": [
+      "mean_difference",
+      "relative_effect_percent",
+      "ci_low",
+      "ci_high"
+    ]
+  },
+  "robustness_pair": {
+    "group": "Validasyon",
+    "title": "Sağlamlık — tek faktör eşleştirilmiş etki",
+    "status": "preview",
+    "example": {
+      "control": [
+        10,
+        10.1,
+        9.9,
+        10.2
+      ],
+      "interference": [
+        10.2,
+        10.2,
+        10.1,
+        10.4
+      ],
+      "alpha": 0.05
+    },
+    "notes": "Tek faktör kontrollü değişim. Youden çok faktörlü tasarım henüz yok.",
+    "metrics": [
+      "mean_difference",
+      "relative_effect_percent",
+      "ci_low",
+      "ci_high"
+    ]
+  },
+  "working_range": {
+    "group": "Validasyon",
+    "title": "Çalışma aralığı — seviye performansı",
+    "status": "preview",
+    "example": {
+      "levels": [
+        {
+          "reference": 10,
+          "values": [
+            10.1,
+            9.9,
+            10
+          ]
+        },
+        {
+          "reference": 20,
+          "values": [
+            20.1,
+            19.8,
+            20
+          ]
+        }
+      ]
+    },
+    "notes": "Seviye bazlı kesinlik/bias; aralığın kabulü manuel teknik değerlendirme gerektirir.",
+    "metrics": [
+      "minimum_level",
+      "maximum_level"
+    ]
+  },
+  "horwitz": {
+    "group": "Validasyon",
+    "title": "Horwitz / HorRat — klasik",
+    "status": "preview",
+    "example": {
+      "mass_fraction": 0.001,
+      "observed_rsd_percent": 3
+    },
+    "notes": "Klasik Horwitz yeniden üretilebilirlik tahmini; yalnızca uygun çalışma türünde kullanın, modifiye Horwitz değil.",
+    "metrics": [
+      "predicted_rsd_percent",
+      "hor_rat"
+    ]
+  },
+  "carryover": {
+    "group": "Validasyon",
+    "title": "Carryover — eşleştirilmiş düşük/yüksek/düşük",
+    "status": "preview",
+    "example": {
+      "low_before": [
+        1,
+        1.1
+      ],
+      "high": [
+        100,
+        101
+      ],
+      "low_after": [
+        1.3,
+        1.4
+      ]
+    },
+    "notes": "Yüzde etki (son düşük-ilk düşük)/(yüksek-ilk düşük). Metot uygunluğu ayrıca değerlendirilir.",
+    "metrics": [
+      "mean_carryover_percent"
+    ]
+  },
+  "uncertainty_budget": {
+    "group": "Belirsizlik",
+    "title": "GUM Tip A/B bütçesi ve etkin df",
+    "status": "preview",
+    "example": {
+      "components": [
+        {
+          "name": "Tartım",
+          "distribution": "expanded",
+          "value": 0.02,
+          "coverage_factor": 2,
+          "sensitivity": 1
+        },
+        {
+          "name": "Tekrar",
+          "distribution": "type_a_mean",
+          "value": 0.03,
+          "n": 6,
+          "sensitivity": 1
+        },
+        {
+          "name": "Çözünürlük",
+          "distribution": "resolution",
+          "value": 0.001,
+          "sensitivity": 1
+        }
+      ],
+      "k": 2
+    },
+    "notes": "expanded, rectangular (yarı genişlik), triangular (yarı genişlik), resolution (adım), type_a_mean (SD), standard. Etkin df bağımsız bileşenler için; df boş sonsuz kabul edilir.",
+    "metrics": [
+      "uc",
+      "U",
+      "df_effective",
+      "coverage_factor_t95"
+    ]
+  },
+  "pt_zeta": {
+    "group": "Yeterlilik",
+    "title": "PT Zeta-score",
+    "status": "preview",
+    "example": {
+      "result": 101,
+      "assigned": 100,
+      "u_result": 0.5,
+      "u_assigned": 0.3
+    },
+    "notes": "Bağımsız standart belirsizlikler, aynı birim.",
+    "metrics": [
+      "score"
+    ]
+  },
+  "pt_en": {
+    "group": "Yeterlilik",
+    "title": "PT En-score",
+    "status": "preview",
+    "example": {
+      "result": 101,
+      "assigned": 100,
+      "u_result": 1.0,
+      "u_assigned": 0.6
+    },
+    "notes": "u_result/u_assigned burada genişletilmiş belirsizlikler; karşılaştırılabilir kapsam olasılığı.",
+    "metrics": [
+      "score"
+    ]
+  },
+  "future_extra_0": {
+    "group": "Validasyon",
+    "title": "Youden / çok faktörlü sağlamlık",
+    "status": "planned",
+    "notes": "Henüz uygulanmadı.",
+    "example": {},
+    "metrics": []
+  },
+  "pooled_sd": {
+    "group": "Kesinlik / varyans",
+    "title": "Birleştirilmiş standart sapma (S pooled)",
+    "example": {
+      "groups": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ]
+    },
+    "notes": "Aynı numune ve birimde, bağımsız grup içi tekrarlar; serbestlik derecesi ile ağırlıklandırılır.",
+    "metrics": [
+      "pooled_sd",
+      "pooled_variance",
+      "df",
+      "groups_count",
+      "repeatability_limit_estimate"
+    ],
+    "status": "preview"
+  },
+  "f_variance": {
+    "group": "Kesinlik / varyans",
+    "title": "F testi — iki varyans",
+    "example": {
+      "groups": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "alpha": 0.05
+    },
+    "notes": "İki bağımsız, yaklaşık normal ölçüm grubu. İki yönlü varyans karşılaştırması; eşitlik kanıtı değildir.",
+    "metrics": [
+      "statistic",
+      "p_value",
+      "critical",
+      "df1",
+      "df2",
+      "reject_h0"
+    ],
+    "status": "preview"
+  },
+  "intermediate_crossed": {
+    "group": "Kesinlik / varyans",
+    "title": "Ara kesinlik — personel × gün (dengeli çapraz)",
+    "example": {
+      "groups": [
+        [
+          [
+            10,
+            11,
+            12
+          ],
+          [
+            12,
+            13,
+            14
+          ]
+        ],
+        [
+          [
+            11,
+            12,
+            13
+          ],
+          [
+            13,
+            14,
+            15
+          ]
+        ]
+      ]
+    },
+    "notes": "Dengeli çapraz iki rastgele faktör; hücre başına bir veya daha fazla ölçüm. Tek ölçümde etkileşim ve saf tekrar hatası ayrıştırılamaz; ortak artık varyansı raporlanır. Negatif varyans bileşenleri sıfıra sınırlandırılır. Tek ölçümde profil minimumu personel başına ortak gün sayısıdır; tekrarlı tasarımda hücre başına tekrar sayısıdır.",
+    "metrics": [
+      "sd_repeatability",
+      "sd_intermediate",
+      "rsd_ip_percent",
+      "variance_person",
+      "variance_day",
+      "variance_interaction"
+    ],
+    "status": "preview"
+  },
+  "calibration_curve": {
+    "group": "Validasyon",
+    "title": "Kalibrasyon eğrisi / OLS / ters tahmin",
+    "example": {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "y": [
+        0.1,
+        2.1,
+        4.2,
+        6.0,
+        8.1,
+        10.2
+      ],
+      "sample_signals": [
+        5.1,
+        5.2
+      ]
+    },
+    "notes": "Bağımsız, homoskedastik OLS; x referans belirsizliği ihmal edilebilir. Numune sinyalleri bağımsız tekrarlar. R² tek başına yeterli değildir.",
+    "metrics": [
+      "r_squared",
+      "slope",
+      "intercept",
+      "syx",
+      "lack_of_fit_p",
+      "sample_value",
+      "u_calibration",
+      "df_calibration"
+    ],
+    "status": "preview"
+  }
+}

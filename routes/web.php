@@ -706,7 +706,8 @@ require __DIR__.'/auth.php';
 
 //Qdms  sistemi dokumanı tanımladım
 require __DIR__.'/qdms.php';
-
+// MK VMS Studio - Metot Validasyon Sistemi
+require __DIR__.'/vms.php';
 // MKWeP menü yönetimi (yalnızca admin, Controller içinde de kontrol edilir)
 Route::middleware('auth')->group(function () {
  Route::get('/mkwep/menus', [\App\Http\Controllers\MkwepMenuController::class,'index'])->name('mkwep.menus.index');

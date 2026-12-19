@@ -1,0 +1,7 @@
+<?php
+    $vmsTitles = ['parameter'=>'Parametre Yönetimi','equipment'=>'Cihaz Yönetimi','reference_material'=>'Referans Malzemeler','reference'=>'Standart ve Rehberler'];
+    $vmsDescriptions = ['parameter'=>'Analiz parametreleri, hesaplama değişkenleri ve belirsizlik bileşenleri','equipment'=>'Laboratuvar cihazları, teknik özellikler ve kalibrasyon','reference_material'=>'CRM, SRM, referans çözeltiler, reaktifler ve kalite kontrol malzemeleri','reference'=>'Teknik kaynaklar, standartlar, rehberler ve revizyon bilgileri'];
+    $vmsIcons = ['parameter'=>'sliders','equipment'=>'speedometer2','reference_material'=>'droplet','reference'=>'book'];
+    $vmsCategories = ['parameter'=>['analysis'=>'Analiz parametresi','variable'=>'Hesaplama değişkeni','statistical'=>'İstatistiksel parametre','constant'=>'Fiziksel sabit','uncertainty'=>'Belirsizlik bileşeni'],'reference_material'=>['crm'=>'CRM — Sertifikalı referans malzeme','srm'=>'SRM — Standart referans malzeme','rm'=>'Referans malzeme','solution'=>'Referans çözelti','reagent'=>'Reaktif','qc'=>'Kalite kontrol malzemesi'],'reference'=>['standard'=>'Standart','guide'=>'Rehber','regulation'=>'Mevzuat','technical'=>'Teknik kaynak','publication'=>'Bilimsel yayın']];
+    $vmsDocumentStatuses = ['unverified'=>'Doğrulanmadı','current'=>'Güncel','superseded'=>'Yerine yeni baskı yayımlandı','withdrawn'=>'Yürürlükten kaldırıldı'];
+return compact("vmsTitles", "vmsDescriptions", "vmsIcons", "vmsCategories", "vmsDocumentStatuses");

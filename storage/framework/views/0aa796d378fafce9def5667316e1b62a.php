@@ -1,0 +1,47 @@
+<?php $__env->startSection('title','VMS Tanımlama Kütüphanesi'); ?>
+<?php $__env->startSection('css'); ?> <?php echo $__env->make('vms.style', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?> <?php $__env->stopSection(); ?>
+<?php $__env->startSection('content'); ?>
+<?php
+    $labels=config('vms_definitions');
+    $title=$labels['vmsTitles'][$type];
+    $headings=match($type){'parameter'=>['Kategori / Sembol','Birim / Metot'],'equipment'=>['Model / Seri no','Kalibrasyon termini'],'reference_material'=>['Tür / Lot / Analit','Referans değer / Son kullanım'],'reference'=>['Tür / Kurum','Revizyon / Doküman durumu']};
+    $sourceLabel=$type==='reference'?'Dış kaynaklı dokümanlar (ExternalDocument)' :'Mevcut LAB kayıtları';
+?>
+<div class="vms-ui container-fluid py-2">
+<?php echo $__env->make('vms.page-heading',['heading'=>$title,'icon'=>$labels['vmsIcons'][$type]], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<div class="vms-hero d-flex justify-content-between align-items-start flex-wrap gap-3"><div><h1><?php echo e($type==='reference'?'Teknik kaynaklar':$title); ?></h1><p><?php echo e($labels['vmsDescriptions'][$type]); ?></p><span class="badge text-bg-primary mt-3"><?php echo e($rows->total()); ?> kayıt</span></div><?php if($canManage): ?><a class="btn btn-outline-primary" href="<?php echo e(route('vms.definitions.create',$type)); ?>"><i class="bi bi-plus-lg me-1"></i> Yeni tanımlama</a><?php endif; ?></div>
+<?php echo $__env->make('vms.messages', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php if($type!=='reference_material'): ?>
+<div class="vms-panel"><div class="vms-panel-head d-flex justify-content-between align-items-center flex-wrap gap-2"><span><i class="bi bi-link-45deg me-2"></i><?php echo e($sourceLabel); ?></span><form class="d-flex gap-2" method="GET" action="<?php echo e(route('vms.definitions.index',$type)); ?>"><input class="form-control form-control-sm" name="source_q" value="<?php echo e($sq); ?>" placeholder="Ad, kod veya model ara" aria-label="Kaynak kayıt ara"><button class="btn btn-sm btn-outline-primary">Ara</button></form></div><div class="vms-panel-body pb-2"><p class="vms-muted mb-2">Kaynak salt okunurdur. Seçilen kayıt VMS'ye anlık kopya olarak alınır; kaynak değişmez. Otomatik eşitleme yoktur. Kaynak tablo: <?php echo e($schema['table'] ?? '—'); ?>. <?php if($sourceRows): ?> Toplam <?php echo e($sourceRows->total()); ?> kayıt. <?php endif; ?></p><?php if($sourceError): ?><div class="alert alert-warning">Kaynak bağlantısı başarısız. Bağımsız VMS kayıtları kullanılabilir.</div><?php elseif(!$schema): ?><div class="alert alert-secondary">Uyumlu kaynak tablo bulunamadı. Yeni VMS tanımlaması oluşturabilirsiniz.</div><?php endif; ?></div>
+<?php if($schema && !$sourceError && $sourceRows): ?><div class="table-responsive"><table class="table table-hover vms-table mb-0"><thead><tr><th>ID</th><th>Kaynak kayıt</th><th>Bilgi</th><th>İşlem</th></tr></thead><tbody><?php $__empty_1 = true; $__currentLoopData = $sourceRows; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><tr><td><?php echo e($s['id']); ?></td><td><?php echo e($s[$schema['name']]); ?></td><td><?php if($type==='parameter'): ?><?php echo e($s['method_tr']??'—'); ?> · <?php echo e($s['unit']??'—'); ?><?php elseif($type==='equipment'): ?><?php echo e($s['tag']??'—'); ?> · <?php echo e($s['model']??'—'); ?><div class="vms-muted">Seri: <?php echo e($s['serial_no']??'—'); ?> · Durum: <?php echo e($s['status']??'—'); ?> · Kalibrasyon: <?php echo e($s['calibration_due_at']??'—'); ?></div><?php else: ?><?php echo e($s['document_code']??'—'); ?> · <?php echo e($s['institution']??'—'); ?><?php endif; ?></td><td><?php if(in_array($schema['table'].':'.$s['id'],$linked,true)): ?><span class="vms-chip ready">VMS'de mevcut</span><?php elseif($canManage): ?><form method="POST" action="<?php echo e(route('vms.definitions.import',$type)); ?>"><?php echo csrf_field(); ?><input type="hidden" name="source_id" value="<?php echo e($s['id']); ?>"><input type="hidden" name="source_table" value="<?php echo e($schema['table']); ?>"><button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-lg"></i> VMS'ye al</button></form><?php else: ?><span class="text-secondary">Salt okunur</span><?php endif; ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="4" class="vms-empty">Kaynak kayıt bulunamadı.</td></tr><?php endif; ?></tbody></table></div><div class="px-3 pt-3"><?php echo e($sourceRows->links('pagination::bootstrap-5')); ?></div><?php endif; ?></div>
+<?php endif; ?>
+<div class="vms-panel"><div class="vms-panel-head d-flex justify-content-between align-items-center flex-wrap gap-2"><span>VMS kütüphanesi</span><form class="d-flex gap-2" method="GET" action="<?php echo e(route('vms.definitions.index',$type)); ?>"><input name="q" class="form-control form-control-sm" value="<?php echo e($q); ?>" placeholder="Kod veya ad ara" aria-label="VMS kayıt ara"><button class="btn btn-sm btn-outline-primary">Ara</button><a class="btn btn-sm btn-outline-secondary" href="<?php echo e(route('vms.definitions.index',$type)); ?>">Temizle</a></form></div>
+<div class="table-responsive"><table class="table table-hover vms-table align-middle mb-0"><thead><tr><th>Kod / Tanım</th><th><?php echo e($headings[0]); ?></th><th><?php echo e($headings[1]); ?></th><th>Kaynak</th><th>Durum</th><th>İşlemler</th></tr></thead><tbody>
+<?php $__empty_1 = true; $__currentLoopData = $rows; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $row): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+<?php
+    $m=$row->metadata??[];
+    $category=$labels['vmsCategories'][$type][$m['category']??'']??'—';
+    $due=$type==='reference_material'?($m['expiry_date']??null):($m['calibration_due_at']??null);
+?>
+<tr><td><div class="fw-semibold"><?php echo e($row->name); ?></div><div class="vms-muted"><?php echo e($row->code); ?></div></td>
+<td>
+<?php if($type==='parameter'): ?><?php echo e($category); ?><div class="vms-muted"><?php echo e($m['symbol']??'—'); ?></div>
+<?php elseif($type==='equipment'): ?><?php echo e($m['model']??'—'); ?><div class="vms-muted"><?php echo e($m['serial_no']??'—'); ?></div>
+<?php elseif($type==='reference_material'): ?><?php echo e($category); ?><div class="vms-muted">Lot: <?php echo e($m['lot']??'—'); ?> · <?php echo e($m['analyte']??'—'); ?></div>
+<?php else: ?><?php echo e($category); ?><div class="vms-muted"><?php echo e($m['institution']??'—'); ?></div>
+<?php endif; ?>
+</td><td>
+<?php if($type==='parameter'): ?><?php echo e($m['unit']??'—'); ?><div class="vms-muted"><?php echo e($m['method']??''); ?></div>
+<?php elseif($type==='equipment'): ?><span class="<?php echo e($due && $due < now()->toDateString()?'text-danger':''); ?>"><?php echo e($due??'Tanımsız'); ?></span><div class="vms-muted">Termin bilgisi, uygunluk onayı değildir.</div>
+<?php elseif($type==='reference_material'): ?><?php echo e($m['reference_value']??'—'); ?> <?php echo e($m['unit']??''); ?><div class="<?php echo e($due && $due < now()->toDateString()?'text-danger':'vms-muted'); ?>">SKT: <?php echo e($due??'Tanımsız'); ?></div>
+<?php else: ?><?php echo e($m['revision']??'Tanımsız'); ?><div class="vms-muted"><?php echo e($labels['vmsDocumentStatuses'][$m['document_status']??'unverified']??'Doğrulanmadı'); ?></div>
+<?php endif; ?>
+</td><td><span class="vms-chip <?php echo e($row->source_key?'source':''); ?>"><?php echo e($row->source_key?($type==='reference'?'Dış kaynak kopyası':'LAB kopyası'):'VMS'); ?></span></td><td><span class="vms-chip <?php echo e($row->is_active?'ready':''); ?>"><?php echo e($row->is_active?'Aktif':'Pasif'); ?></span></td>
+<td><div class="d-flex gap-2 flex-wrap"><a class="btn btn-sm btn-outline-secondary" href="<?php echo e(route('vms.definitions.show',[$type,$row])); ?>">İncele</a><?php if($canManage): ?><a class="btn btn-sm btn-outline-primary" href="<?php echo e(route('vms.definitions.edit',[$type,$row])); ?>">Düzenle</a><form method="POST" action="<?php echo e(route('vms.definitions.status',[$type,$row])); ?>"><?php echo csrf_field(); ?> <?php echo method_field('PATCH'); ?><input type="hidden" name="active" value="<?php echo e($row->is_active?0:1); ?>"><button type="submit" class="btn btn-sm btn-outline-secondary"><?php echo e($row->is_active?'Pasifleştir':'Aktifleştir'); ?></button></form><?php endif; ?></div></td></tr>
+<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="6"><div class="vms-empty"><i class="bi bi-inbox fs-2 d-block mb-2"></i>VMS kütüphanesinde kayıt bulunamadı.</div></td></tr><?php endif; ?>
+</tbody></table></div><div class="px-3 pt-3"><?php echo e($rows->links('pagination::bootstrap-5')); ?></div></div>
+
+</div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\application\resources\views/vms/definitions.blade.php ENDPATH**/ ?>

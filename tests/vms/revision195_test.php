@@ -1,0 +1,23 @@
+<?php
+require __DIR__.'/revision194_test.php';
+use App\Services\Vms\{ReportModes,ReportRender,ReportData,ReportExport};
+$design['layout']['title']='ANKA özel tasarım';$design['qdms_placement']=[];$design['qdms_extras']=[];
+$a=ReportModes::select($design,'anka');$q=ReportModes::select($design,'qdms');
+$ab=ReportRender::blocks($s,$a,[]);$qb=ReportRender::blocks($s,$q,[]);
+check($a['layout']['title']==='ANKA özel tasarım','Independent ANKA title');
+check($q['layout']['title']==='Kontrollü Form','QDMS controlled title');
+check(!array_filter($ab,fn($b)=>$b['title']==='QDMS özgün başlık'),'ANKA does not render QDMS template');
+check(!array_filter($qb,fn($b)=>$b['title']==='ANKA — Eşleştirilmemiş rapor bölümleri'),'Unmapped content not appended');
+check(!in_array('cover',array_column($qb,'section'),true),'No ANKA cover in QDMS');
+check(count(ReportModes::missing($qb,$q,$ab))>0,'Missing selected content identified');
+$q['qdms_extras']=ReportModes::cleanExtras([['kind'=>'heading','title'=>'Özel başlık','after'=>-1],['kind'=>'table','title'=>'Özel tablo','text'=>"A|B\n1|2",'after'=>0],['kind'=>'all','after'=>250]]);
+$qb=ReportRender::blocks($s,$q,[]);
+check($qb[1]['title']==='Özel başlık','Extra before first source block');
+check($qb[3]['title']==='Özel tablo'&&$qb[3]['rows']===[['1','2']],'Extra table at selected position');
+check(!ReportModes::missing($qb,$q,$ab),'All content placed explicitly');
+check(count(array_filter($qb,fn($b)=>$b['kind']==='chart'))===2,'Charts included once');
+check(ReportData::hash($q['qdms'])===$original,'QDMS source immutable');
+check(!in_array('cover',array_column($qb,'section'),true),'Whole content excludes second cover');
+check(str_contains(ReportExport::docx($qb,$q,'Taslak'),'Özel tablo'),'Word output includes custom table');
+$sh=ReportRender::sheets($s,$qb,$q);check(isset($sh['QDMS raporu'])&&!isset($sh['Rapor']),'Single QDMS summary sheet');
+$q['qdms_placement']=[$keys[0]=>'section:uncertainty'];$qb=ReportRender::blocks($s,$q,[]);check(count(array_filter($qb,fn($b)=>$b['kind']==='chart'))===2,'Slot mapping and all insert avoid duplicates');

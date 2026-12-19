@@ -1,0 +1,5 @@
+@extends('vms.workspace.shell')
+@section('workspace')
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0">Metot Kütüphanesi</h2>@if($manage)<a class="btn btn-primary" href="{{ route('vms.methods.create') }}"><i class="bi bi-plus-lg"></i> Yeni metot</a>@endif</div>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Kod</th><th>Metot</th><th>Revizyon</th><th>Matris</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>@forelse($methods as $m)<tr><td>{{ $m->code }}</td><td>{{ $m->name }}</td><td>{{ $m->revision }}</td><td>{{ $m->details['matrix']??'' }}</td><td>{{ $m->status==='released'?'Yayında':'Taslak' }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ route('vms.methods.show',$m) }}">Aç</a></td></tr>@empty<tr><td colspan="6" class="text-center p-4">Henüz metot yok.</td></tr>@endforelse</tbody></table></div><div class="card-footer">{{ $methods->links() }}</div></div>
+@endsection
